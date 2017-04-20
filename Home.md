@@ -84,6 +84,8 @@
 + [RESTful API 设计指南](./RESTful_API_设计指南)
 + [RESTful Web APIs](./RESTful_Web_APIs)
 + [RESTful-Building Hypermedia APIs](./RESTful-Building_Hypermedia_APIs)
++ [RESTful-改善可扩展性与简约型的解决方](./RESTful_Web_Services_Cookbook-改善可扩展性与简约型的解决方案)
++ [RESTful Web Services](./RESTful_Web_Services)
 
 
 
