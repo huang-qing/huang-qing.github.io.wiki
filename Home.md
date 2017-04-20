@@ -65,6 +65,7 @@
 
 ## SVG
 + [Raphael.js（拉斐尔）](./Raphael.js-拉斐尔)
++ [SVG Sprite](./svg-sprite)
 
 
 ## 浏览器
