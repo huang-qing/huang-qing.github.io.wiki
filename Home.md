@@ -68,6 +68,10 @@
 + [SVG Sprite](./svg-sprite)
 
 
+## Angular
+
++ [Angular beta 简介](./Angular2[Beta]简述)
+
 ## 浏览器
 
 + ### IE
