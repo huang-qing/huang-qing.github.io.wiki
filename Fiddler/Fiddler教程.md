@@ -180,7 +180,7 @@ Fiddler能捕获IOS,Andriod,WinPhone,设备发出的请求，同理，也可以�
 
 具体操作步骤如下：
 
-+  Fiddler设置打开Fiddler, Tools-> Fiddler Options。（配置完后记得要重启Fiddler）.
++  Fiddler设置打开Fiddler, Tools-> Fiddler Options。（配置完后记得要重启Fiddler）
 
 +  选中"Allow remote computers to connect". 是允许别的机器把HTTP/HTTPS请求发送到Fiddler上来!
 [APP](./images/fiddler/947566-234095a4e258e508.jpg)
