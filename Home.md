@@ -23,17 +23,17 @@
 
 ### gulp
 
-    + [gulp简明使用教程](./gulp简明使用教程)
-    + [gulp 常见错误](./gulp-常见错误)
-    + [gulp-gulpfile gulp配置文件拆分](./splitting_a_gulpfile_into_multiple_files)
-    + [gulp-构建插件汇总](./gulp-构建插件)
-    + [gulp 常用插件使用说明](./learn_gulp_plugins)
-        + [gulp-connect简明教程](./gulp-less简明使用教程)
-        + [gulp-less简明使用教程](./gulp-less简明使用教程)
++ [gulp简明使用教程](./gulp简明使用教程)
++ [gulp 常见错误](./gulp-常见错误)
++ [gulp-gulpfile gulp配置文件拆分](./splitting_a_gulpfile_into_multiple_files)
++ [gulp-构建插件汇总](./gulp-构建插件)
++ [gulp 常用插件使用说明](./learn_gulp_plugins)
+    + [gulp-connect简明教程](./gulp-less简明使用教程)
+    + [gulp-less简明使用教程](./gulp-less简明使用教程)
 
 ### Webpack
 
-    + [Webpack 简明使用教程](./Webpack简明使用教程)
++ [Webpack 简明使用教程](./Webpack简明使用教程)
 
 
 ## 版本控制系统
@@ -85,10 +85,14 @@
 
 ## 浏览器
 
-+ ### IE
-    + [IE兼容性](./IE兼容性)
+### IE
 
-+ ### Chrome
++ [IE兼容性](./IE兼容性)
+
+### Chrome
+
++ [在安卓设备上使用 Chrome 远程调试功能](./在安卓设备上使用_Chrome_远程调试功能)
+
 
 ## RESTful
 
