@@ -83,7 +83,7 @@
 
 + [Angular beta 简介](./Angular2[Beta]简述)
 
-## 浏览器
+## 调试工具 浏览器
 
 ### IE
 
@@ -94,6 +94,9 @@
 + [在安卓设备上使用 Chrome 远程调试功能](./在安卓设备上使用_Chrome_远程调试功能)
 + [使用chrome调试android前端页面](./使用chrome调试android前端页面)
 
+###　Fiddler
+
++ [Fiddler教程](./Fiddler教程)
 
 ## RESTful
 
