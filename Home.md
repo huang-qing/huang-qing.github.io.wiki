@@ -92,6 +92,7 @@
 ### Chrome
 
 + [在安卓设备上使用 Chrome 远程调试功能](./在安卓设备上使用_Chrome_远程调试功能)
++ [使用chrome调试android前端页面](./使用chrome调试android前端页面)
 
 
 ## RESTful
