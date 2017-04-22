@@ -1,6 +1,6 @@
 # NW.js
 
-![nw logo](./images/logo.png)
+![nw logo](./images/nwjs/logo.png)
 node-webkit is renamed NW.js
 
 [github](https://github.com/nwjs/nw.js)
@@ -289,14 +289,14 @@ nw.Window.get().showDevTools();
 
 如果你想在生产构建的时候去掉开发者工具，你可以使用另一个[flavor](https://github.com/nwjs/NW.js/wiki/Build-Flavors)或者直接阻止F12事件。
 
-![调试](.images/nwjs/142539_DS4J_2903254.png)
+![调试](./images/nwjs/142539_DS4J_2903254.png)
 
 
 ### 自动化测试
 
 自动化的单元测试广泛用于确保不同的实现能正确工作，这避免了总是进行手工测试。
 
-![karma Jasmine](142608_DtnP_2903254.png)
+![karma Jasmine](./images/nwjs/142608_DtnP_2903254.png)
 
 如果你的应用不使用 NW.js API 提供的特有方法，理论上来说你可以停留在一般的Web应用工作流上——例如，把[Karma](https://karma-runner.github.io/latest/index.html)作为一个运行器与作为框架的[Jasmine](http://jasmine.github.io/)联合使用。
 
@@ -334,7 +334,11 @@ Win为例，只需要三步即可：
 ## 参考
 
 [Building a Cross-platform Desktop App with NW.js](https://www.sitepoint.com/cross-platform-desktop-app-nw-js/)
+
 [使用 NW.js 构建跨平台桌面应用程序 ](http://www.oschina.net/translate/cross-platform-desktop-app-nw-js?p=2)
+
 [electron](http://electron.atom.io/)
+
 [Karma](https://karma-runner.github.io/latest/index.html)
+
 [Jasmine](http://jasmine.github.io/)
