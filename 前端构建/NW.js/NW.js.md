@@ -122,17 +122,17 @@ nw.js-example/
 
 说明：
 
-src/ 应用程序源文件。
+`src/` 应用程序源文件。
 
-src/app/ JavaScript 文件。
+`src/app/` JavaScript 文件。
 
-src/assets/ 图片，在我们的例子中只有 icon.png 文件，它将作为一个窗口图标来显示。
+`src/assets/` 图片，在我们的例子中只有 icon.png 文件，它将作为一个窗口图标来显示。
 
-src/styles/ 通常包含 SCSS 或 LESS 文件，在我们的例子中，仅仅是一个简单的 CSS 文件。
+`src/styles/` 通常包含 SCSS 或 LESS 文件，在我们的例子中，仅仅是一个简单的 CSS 文件。
 
-src/views/ 包含 HTML 视图文件。
+`src/views/` 包含 HTML 视图文件。
 
-src/package.json NW.js 应用程序清单文件（参考清单文件格式），我们也可以在这个文件中为应用程序指定特殊的依赖项。
+`src/package.json` NW.js 应用程序清单文件（参考清单文件格式），我们也可以在这个文件中为应用程序指定特殊的依赖项。
 
 package.json 是一个 npm 包文件，我们用它来构建工作流，也可以指定特殊的依赖，这在实际的 NW.js 应用程序中不是必须的，例如根据依赖构建。
 
@@ -323,7 +323,9 @@ Win为例，只需要三步即可：
 
 有些情况下，代码还是不能直接暴露给用户的；我们可以使用[V8 Snapshot](https://github.com/nwjs/nw.js/wiki/Protect-JavaScript-source-code-with-v8-snapshot) 的方式来达到代码加密保护的目的；
 
-具体的方式是使用 `/nwjs.exe` 来运行 `nwjc source.js core.bin`命令，然后在`index.html`里使用`require('nw.gui').Window.get().evalNWBin(null, './app/v0.0.1/core.bin')`;(注意这里的路径，是相对于nw.exe的位置)将代码引入到项目中； 
+具体的方式是使用 `/nwjs.exe` 来运行 `nwjc source.js core.bin`命令
+
+然后在`index.html`里使用`require('nw.gui').Window.get().evalNWBin(null, './app/v0.0.1/core.bin')`;(注意这里的路径，是相对于nw.exe的位置)将代码引入到项目中； 
 
 可以查看 使用V8 shapshot对比不使用的[变化](https://github.com/tza17313/nw.js-demo/commit/81960c3aa28a0484e77781c7069be84fe888674f#diff-91e197e8fcac3235e017c593506ff760) ;
 
