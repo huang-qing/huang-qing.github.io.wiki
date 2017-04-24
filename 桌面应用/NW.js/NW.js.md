@@ -1,5 +1,11 @@
 # NW.js
 
+##　特别说明
+
+花了一天的时间学nw.js，可这个nw.js安装包和npm下载就是无法下载成功，网站也老是连不上。
+
+Inter的开源项目还是不行啊，果断转`electron`,vscode是用这个做的，nw.js就是个坑。
+
 ![nw logo](./images/nwjs/logo.png)
 node-webkit is renamed NW.js
 
@@ -318,20 +324,6 @@ Win为例，只需要三步即可：
 
 + 用`Enigma Virtual Box`将you_app_name.exe和依赖的库打包到单个exe文件中，这样我们的应用在没有任何编程环境的win机器上都可以运行。
 
-
-## 代码加密保护
-
-有些情况下，代码还是不能直接暴露给用户的；我们可以使用[V8 Snapshot](https://github.com/nwjs/nw.js/wiki/Protect-JavaScript-source-code-with-v8-snapshot) 的方式来达到代码加密保护的目的；
-
-具体的方式是使用 `/nwjs.exe` 来运行 `nwjc source.js core.bin`命令
-
-然后在`index.html`里使用`require('nw.gui').Window.get().evalNWBin(null, './app/v0.0.1/core.bin')`;(注意这里的路径，是相对于nw.exe的位置)将代码引入到项目中； 
-
-可以查看 使用V8 shapshot对比不使用的[变化](https://github.com/tza17313/nw.js-demo/commit/81960c3aa28a0484e77781c7069be84fe888674f#diff-91e197e8fcac3235e017c593506ff760) ;
-
-注意 使用V8 Snapshot 的限制[Protect JavaScript source code with v8 snapshot](https://github.com/nwjs/nw.js/wiki/Protect-JavaScript-source-code-with-v8-snapshot)； 
-
-加密的代码里不要使用 `let`、`const`这些关键字，会造成编译不通过；
 
 ## 参考
 

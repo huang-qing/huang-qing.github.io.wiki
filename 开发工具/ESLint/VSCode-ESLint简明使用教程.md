@@ -36,7 +36,7 @@ F1调出控制台:
 
 ## .eslintrc.json 文件示例
 
-~~~JSON
+~~~json
 {
     "parserOptions": {
         "ecmaVersion": 6,
@@ -53,7 +53,7 @@ F1调出控制台:
 
 ## package.json 文件示例
 
-~~~JSON
+~~~json
 {
     "env": {
         "browser": true
