@@ -146,6 +146,32 @@ _    底线
 !    惊叹号
 </pre>
 
+
+## 表格
+
+~~~
+
+|方法	|安全	|幂等	|
+|----	|----	|----	|
+|GET	|YES	|YES	|
+|HEAD	|YES	|YES	|
+|OPTIONS|YES	|YES	|
+|PUT	|NO		|YES	|
+|DELETE	|NO		|YES	|
+|POST	|NO		|NO		|
+
+~~~
+
+|方法	|安全	|幂等	|
+|----	|----	|----	|
+|GET	|YES	|YES	|
+|HEAD	|YES	|YES	|
+|OPTIONS|YES    |YES	|
+|PUT	|NO		|YES	|
+|DELETE	|NO		|YES	|
+|POST	|NO		|NO		|
+
+
 ## 参考文档
 
 +  [Markdown语法说明（详解版）](http://www.ituring.com.cn/article/504)
