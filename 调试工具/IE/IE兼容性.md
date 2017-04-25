@@ -19,6 +19,11 @@
 <!--[if (gt IE 9)|!(IE)]><!--> 非IE浏览器或者IE版本大于IE9 <!--<![endif]-->
 ~~~
 
+## 指定IE文档版本
+
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="X-UA-Compatible" content="ie=9">
+
 ## [html5shiv](https://github.com/aFarkas/html5shiv)
 
 ~~~html
