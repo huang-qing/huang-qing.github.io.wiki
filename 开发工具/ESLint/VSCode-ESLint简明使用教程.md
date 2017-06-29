@@ -28,7 +28,10 @@ F1调出控制台:
     "eslint.autoFixOnSave": true,
     "eslint.options": {
         "rules": {
-            "semi": 0
+            "semi": 0,
+            "indent": 0,
+            "one-var": 0,
+            "space-before-function-paren": 0
         }
     }
 }
