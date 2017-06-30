@@ -25,6 +25,20 @@ Markdown 支持两种标题的语法，[Setext][]和 [atx][] 形式。
 
 +  Atx 形式则是在行首插入 1 到 6 个 `#`，对应到标题 1 到 6 
 
+```
+# 一级标题
+
+## 二级标题
+
+### 三级标题
+
+#### 四级标题
+
+##### 五级标题
+
+###### 六级标题
+```
+
 
 ## 引言:Blockquotes
 
@@ -54,9 +68,7 @@ Markdown 会用 `<pre>`和`<code>`标签来把程序代码区块包起来。
 
 +  高亮：使用 <code>\`</code> 或直接使用 `<code></code>` 
 
-+  使用<code>```</code>包裹一段代码，并指定一种语言
-
-+ 使用`~~~javascript`:`avascript`,`json`,`html`,`css`
++  使用<code>```或~~~</code>包裹一段代码，并指定一种语言：如:javascript,json,html,css
 
 <pre>
 ```javascript
@@ -72,6 +84,8 @@ $(document).ready(function () {
 ## 分隔线
 
 在一行中用三个或以上的星号`*`、减号`-`、底线`_`来建立一个分隔线，行内不能有其他东西
+
+***
 
 ## 链接
 

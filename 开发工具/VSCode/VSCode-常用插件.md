@@ -8,3 +8,6 @@
 
 + [vscode-icons:Icons for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=robertohuertasm.vscode-icons)
 
++ Emmet:
+    + [Emmet — the essential toolkit for web-developers](https://docs.emmet.io/)
+    + [emmet cheat-sheet](https://docs.emmet.io/cheat-sheet/)

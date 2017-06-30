@@ -46,6 +46,7 @@
 ## Markdown
 
 + [Markdown语法说明](./Markdown语法说明)
++ [markdown-syntax-zhs](./markdown-syntax-zhs)
 
 
 ## ECMAScript 6

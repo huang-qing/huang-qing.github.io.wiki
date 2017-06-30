@@ -186,3 +186,4 @@ if (!Modernizr.svg) {
 +  [Inline SVG vs Icon Fonts](http://css-tricks.com/icon-fonts-vs-svg/)
 +  [replace-icon-fonts-with-svg](http://io-meter.com/2014/07/20/replace-icon-fonts-with-svg/)
 +  [SVG浏览器支持统计图](http://caniuse.com/#feat=svg-img)
++  [https://css-tricks.com/svg-sprites-use-better-icon-fonts/](https://css-tricks.com/svg-sprites-use-better-icon-fonts/)
