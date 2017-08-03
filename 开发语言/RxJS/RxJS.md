@@ -165,6 +165,108 @@ AsyncSubject 与 last() 操作符相似，等待完成通知后推送执行过�
 
 [buctwbzs.gitbooks.io operators](https://buctwbzs.gitbooks.io/rxjs/content/operators.html)
 
+[learnrxjs operators](https://www.learnrxjs.io/operators/)
+
+**Combination Operators**
+
++ combineAll
++ combineLatest :star:
++ concat :star:
++ concatAll
++ forkJoin
++ merge :star:
++ mergeAll
++ pairwise
++ race
++ startWith :star:
++ withLatestFrom :star:
++ zip
+
+**Conditional Operators**
+
++ defaultIfEmpty
++ every
+
+**Creation Operators**
+
++ create
++ empty
++ from :star:
++ fromEvent
++ fromPromise :star:
++ interval
++ of :star:
++ range
++ throw
++ timer
+
+**Error Handling Operators**
+
++ catch :star:
++ retry
++ retryWhen
+
+**Multicasting Operators**
+
++ publish
++ multicast
++ share :star:
+
+**Filtering Operators**
+
++ debounce
++ debounceTime :star:
++ distinctUntilChanged :star:
++ filter :star:
++ first
++ ignoreElements
++ last
++ sample
++ single
++ skip
++ kipUntil
++ skipWhile
++ take :star:
++ takeUntil :star:
++ takeWhile
++ throttle
++ throttleTime
+
+**Transformation Operators**
+
++ buffer
++ bufferCount
++ bufferTime :star:
++ bufferToggle
++ bufferWhen
++ concatMap :star:
++ concatMapTo
++ expand
++ groupBy
++ map :star:
++ mapTo
++ mergeMap :star:
++ partition
++ pluck
++ scan :star:
++ switchMap :star:
++ window
++ windowCount
++ windowTime
++ windowToggle
++ windowWhen
+
+**Utility Operators**
+
++ do :star:
++ delay
++ delayWhen
++ dematerialize
++ let
++ materialize
++ observeOn
++ toPromise
+
 ### STATIC OPERATORS
 
 `bindCallback`:将一个回调函数API转化为一个能返回一个Observable的函数
