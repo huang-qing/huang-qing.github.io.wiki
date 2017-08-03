@@ -53,6 +53,11 @@
 
 + [ES6 Promise](./ES6-Promise)
 
+
+## RxJS
+
++ [RxJS](./RxJS/RxJS)
+
 ## jQuery
 
 + [jquery 插件简明教程](./jquery插件简明教程)
