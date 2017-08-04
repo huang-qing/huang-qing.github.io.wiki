@@ -70,7 +70,7 @@ RxJS可以优雅地替代callback，或者基于promises的任何第三方库，
 
 ## Observable
 
-[RxJS-Observable](./RxJS-Observable.md)
+[RxJS-Observable](./RxJS-Observable)
 
 ## Subscriber
 
@@ -128,6 +128,7 @@ var subject = new Rx.Subject();
 subject.subscribe({
   next: (v) => console.log('observerA: ' + v)
 });
+
 subject.subscribe({
   next: (v) => console.log('observerB: ' + v)
 });
