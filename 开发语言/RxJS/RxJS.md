@@ -450,17 +450,205 @@ input.trigger('click');
 // => Next: Clicked!
 ```
 
+`fromEventPattern`:通过使用addHandler和removeHandler函数添加和删除处理程序。 当输出Observable被订阅时，addHandler被调用，并且当订阅被取消订阅时调用removeHandler。
 
 ```javascript
-
+Rx.Observable.fromEventPattern(addHandler, [removeHandler], [selector])
 ```
 
 ```javascript
+function addClickHandler(handler) {
+  document.addEventListener('click', handler);
+}
 
+function removeClickHandler(handler) {
+  document.removeEventListener('click', handler);
+}
+
+var clicks = Rx.Observable.fromEventPattern(
+  addClickHandler,
+  removeClickHandler
+);
+clicks.subscribe(x => console.log(x));
+```
+
+`fromPromise`:转化一个Promise为一个Obseervable
+
+```javascript
+public static fromPromise(promise: Promise<T>, scheduler: Scheduler): Observable<T>
 ```
 
 ```javascript
+//convert the Promise returned by Fetch to an Observable
 
+var result = Rx.Observable.fromPromise(fetch('http://myserver.com/'));
+result.subscribe(x => console.log(x), e => console.error(e));
+```
+
+`interval`:返回一个以周期性的、递增的方式发射值的Observable
+
+```javascript
+public static interval(period: number, scheduler: Scheduler): Observable
+```
+
+```javascript
+var numbers = Rx.Observable.interval(1000);
+numbers.subscribe(x => console.log(x));
+```
+
+`of`:创建一个Observable，发射指定参数的值，一个接一个，最后发出complate
+
+```javascript
+public static of (values:...T,scheduler:Scheduler):Observable
+```
+
+```javascript
+// Emit 1, 2, 3, then 'a', 'b', 'c', then start ticking every second.
+var numbers = Rx.Observable.of(1, 2, 3);
+var letters = Rx.Observable.of('a', 'b', 'c');
+var interval = Rx.Observable.interval(1000);
+var result = numbers.concat(letters).concat(interval);
+result.subscribe(x => console.log(x));
+```
+
+`merge`:创建一个发射所有被合并的observable所发射的值
+
+![merge](./images/rxjs/merge.png)
+
+```javascript
+public static merage(observable:...Observable,conurrent:number,scheduler:Schedule):Observable
+```
+
+```javascript
+//Merge together 3 Observables, but only 2 run concurrently
+//先运行timer1,timer2,执行完毕之后再执行timer3
+
+var timer1 = Rx.Observable.interval(1000).take(10);
+var timer2 = Rx.Observable.interval(2000).take(6);
+var timer3 = Rx.Observable.interval(500).take(10);
+var concurrent = 2; // the argument
+var merged = Rx.Observable.merge(timer1, timer2, timer3, concurrent);
+merged.subscribe(x => console.log(x));
+```
+
+`never`: 创建一个不发射任何值的Observable
+
+```javascript
+public static never():Observable
+```
+
+```javascript
+function info() {
+  console.log('Will not be called');
+}
+var result = Rx.Observable.never().startWith(7);
+result.subscribe(x => console.log(x), info, info);
+```
+
+
+`range`: 创建发射一个数字序列的observable
+
+```javascript
+public static range(start:number,count:number,scheduler:Scheduler):Observable
+```
+
+```javascript
+var numbers = Rx.Observable.range(1, 10);
+numbers.subscribe(x => console.log(x));
+```
+
+`toAsync`:将函数转换为异步函数。 生成的异步函数的每次调用都会导致调用指定调度程序上的原始同步函数
+
+```javascript
+Rx.Observable.toAsync(function:Function,[scheduler],[context]):Function
+```
+
+```javascript
+var func = Rx.Observable.toAsync(function (x, y) {
+    return x + y;
+});
+
+// Execute function with 3 and 4
+var source = func(3, 4);
+
+var subscription = source.subscribe(
+    function (x) {
+        console.log('Next: ' + x);
+    },
+    function (err) {
+        console.log('Error: ' + err);   
+    },
+    function () {
+        console.log('Completed');   
+    });
+
+// => Next: 7
+// => Completed
+```
+
+`throw`:创建一个只发出error通知的Observable。
+
+```javascript
+public static throw(error:any,scheduler:Scheduler):Observable
+```
+
+```javascript
+var result = Rx.Observable.throw(new Error('oops!')).startWith(7);
+result.subscribe(x => console.log(x), e => console.error(e));
+```
+
+`timer`:Creates an Observable that starts emitting after an initialDelay and emits ever increasing numbers after each period of time thereafter.
+
+```javascript
+public static timer(initialDelay: number | Date, period: number, scheduler: Scheduler): Observable
+```
+
+```javascript
+//Emits ascending numbers, one every second (1000ms), starting after 3 seconds
+var numbers = Rx.Observable.timer(3000, 1000);
+numbers.subscribe(x => console.log(x));
+```
+
+`webSocket`:Wrapper around the w3c-compatible WebSocket object provided by the browser.
+
+```javascript
+public static webSocket(urlConfigOrSource: string | WebSocketSubjectConfig): WebSocketSubject
+```
+
+```javascript
+let subject = Observable.webSocket('ws://localhost:8081');
+subject.subscribe(
+   (msg) => console.log('message received: ' + msg),
+   (err) => console.log(err),
+   () => console.log('complete')
+ );
+subject.next(JSON.stringify({ op: 'hello' }));
+```
+
+``:Combines multiple Observables to create an Observable whose values are calculated from the values, in order, of each of its input Observables.
+
+If the latest parameter is a function, this function is used to compute the created value from the input values. Otherwise, an array of the input values is returned.
+
+```javascript
+public static zip(observables: *): Observable<R>
+```
+
+```javascript
+//Combine age and name from different sources
+
+let age$ = Rx.Observable.of(27, 25, 29);
+let name$ = Rx.Observable.of('Foo', 'Bar', 'Beer');
+let isDev$ = Rx.Observable.of(true, true, false);
+
+Rx.Observable.zip(age$,
+         name$,
+         isDev$,
+         (age, name, isDev) => ({ age, name, isDev })).subscribe(x => console.log(x));
+
+// outputs
+// { age: 27, name: 'Foo', isDev: true }
+// { age: 25, name: 'Bar', isDev: true }
+// { age: 29, name: 'Beer', isDev: false }
 ```
 
 ### INSTANCE OPERATORS
