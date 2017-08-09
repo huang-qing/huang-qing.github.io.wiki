@@ -522,3 +522,45 @@ Rx.Observable.zip(age$,
 ```
 
 ### INSTANCE OPERATORS
+
+#### filter
+
+`audit`:在某个持续时间段内忽略原始observable发射的值 ，该方法的参数为一个函数，该函数需返回一个决定持续时长 的observable或者promise。之后从原始observable发射最近的值，不断重复这个过程。audit很像auditTime，但是其持续时长是由第二个observable所决定。
+
+audit：当另一个Observable发射值前，源Observable的值会被忽略，当另一个Observable发射值时，才从源Observable发射一个最新值，然后重复上述过程。
+
+auditTime：在指定等待时间内，源Observable的值会被忽略，等待结束后，发射一个源Observable的最新值，然后重复上述过程。
+
+audit 和 throttle 很像, 但是发出沉默时间窗口的最后一个值, 而不是第一个。只要 audit 的内部时间器被禁用， 它就会在输出 Observable 上发出源 Observable 的最新值，并且当时间器启用时忽略源值。初始时，时间器是禁用的。 只要第一个源值到达，时间器是用源值调用 durationselector 方法启用，返回 "duration" Observable。 当 duration Observable 发出数据或者完成时，时间器禁用，然后输出 Observable 发出最新的源值，并且不断的重复这个过程。
+
+他们与throttle的区别是，第一个值的发射，是先等待再发射，而throttle是先发射第一个值，然后再等待。
+
+```javascript
+puiblic audit(durationSelector:function(value:T):Observable):Observable<T>
+```
+
+![audit](./images/rxjs/audit.png)
+
+```javascript
+// 每秒只会有一次单击会被发射，发射的时间点为每隔1秒
+var clicks = Rx.Observable.fromEvent(document, 'click');
+var result = clicks.audit(ev => Rx.Observable.interval(1000));
+result.subscribe(x => console.log(x));
+```
+
+`auditTime`:duration 毫秒内忽略源值，然后发出源 Observable 的最新值， 并且重复此过程。当它看见一个源值，它会在接下来的 duration 毫秒内忽略这个值以及接下来的源值，过后发出最新的源值。
+
+```javascript
+public auditTime(duration: number, scheduler: Scheduler): Observable<T>
+```
+
+```javascript
+//以每秒最多点击一次的频率发出点击事件
+var clicks = Rx.Observable.fromEvent(document, 'click');
+var result = clicks.auditTime(1000);
+result.subscribe(x => console.log(x));
+```
+
+```javascript
+
+```
