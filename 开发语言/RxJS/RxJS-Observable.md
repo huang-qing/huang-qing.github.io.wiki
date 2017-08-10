@@ -1,6 +1,6 @@
 # Observable
 
-[reactivex:operators](http://reactivex.io/documentation/operators.html)
+[reactivex:operators](http://cn.rx.js.org/manual/overview.html#h16)
 
 [rxjs-china:快速查找操作器](http://rxjs-china.org/_book/)
 
@@ -533,7 +533,7 @@ auditTime：在指定等待时间内，源Observable的值会被忽略，等待�
 
 audit 和 throttle 很像, 但是发出沉默时间窗口的最后一个值, 而不是第一个。只要 audit 的内部时间器被禁用， 它就会在输出 Observable 上发出源 Observable 的最新值，并且当时间器启用时忽略源值。初始时，时间器是禁用的。 只要第一个源值到达，时间器是用源值调用 durationselector 方法启用，返回 "duration" Observable。 当 duration Observable 发出数据或者完成时，时间器禁用，然后输出 Observable 发出最新的源值，并且不断的重复这个过程。
 
-他们与throttle的区别是，第一个值的发射，是先等待再发射，而throttle是先发射第一个值，然后再等待。
+**他们与throttle的区别是，第一个值的发射，是先等待再发射，而throttle是先发射第一个值，然后再等待。**
 
 ```javascript
 puiblic audit(durationSelector:function(value:T):Observable):Observable<T>
@@ -561,6 +561,43 @@ var result = clicks.auditTime(1000);
 result.subscribe(x => console.log(x));
 ```
 
-```javascript
+`throttle`(节流阀):从源 Observable 中发出一个值，然后在由另一个 Observable 决定的期间内忽略 随后发出的源值，然后重复此过程。它很像 throttleTime，但是沉默持续时间是由 第二个 Observable 决定的。
 
+![throttle](./images/rxjs/throttle.png)
+
+```javascript
+public throttle(durationSelector: function(value: T): SubscribableOrPromise, config: Object): Observable<T>
+```
+
+```javascript
+//以每秒最多点击一次的频率发出点击事件
+var clicks = Rx.Observable.fromEvent(document, 'click');
+var result = clicks.throttle(ev => Rx.Observable.interval(1000));
+result.subscribe(x => console.log(x));
+```
+
+`throttleTime`:从源 Observable 中发出一个值，然后在 duration 毫秒内忽略随后发出的源值， 然后重复此过程。让一个值通过，然后在接下来的 duration 毫秒内忽略源值。
+
+```javascript
+public throttleTime(duration: number, scheduler: Scheduler): Observable<T>
+```
+
+```javascript
+//以每秒最多点击一次的频率发出点击事件
+var clicks = Rx.Observable.fromEvent(document, 'click');
+var result = clicks.throttleTime(1000);
+result.subscribe(x => console.log(x));
+```
+
+`debounce`:只有在另一个 Observable 决定的一段特定时间经过后并且没有发出另一个源值之后，才从源 Observable 中发出一个值。
+
+```javascript
+public debounce(durationSelector: function(value: T): SubscribableOrPromise): Observable
+```
+
+```javascript
+//在一顿狂点后只发出最新的点击
+var clicks = Rx.Observable.fromEvent(document, 'click');
+var result = clicks.debounce(() => Rx.Observable.interval(1000));
+result.subscribe(x => console.log(x));
 ```

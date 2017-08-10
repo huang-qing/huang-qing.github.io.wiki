@@ -69,6 +69,11 @@
 
 + [标签语义化](./标签语义化)
 
+
+## javascript
+
++ [Debouncing和Throttling](./Debouncing和Throttling)
+
 ## CSS
 
 + [!important](./!important)

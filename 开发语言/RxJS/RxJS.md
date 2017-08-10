@@ -2,7 +2,7 @@
 
 [reactive官网](http://reactivex.io/languages.html)
 
-[RxJS官网](http://reactivex.io/rxjs/)
+[RxJS官网](http://cn.rx.js.org/)
 
 [RxJS github](https://github.com/ReactiveX/rxjs)
 
