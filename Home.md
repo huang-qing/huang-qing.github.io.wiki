@@ -20,6 +20,7 @@
 + [前端目录结构说明](./前端目录结构说明)
 + [静态资源缓存与更新](./静态资源缓存与更新)
 + [前端框架选型20170629](./前端框架选型20170629)
++ [前后端分离](./前后端分离)
 
 
 ## 前端构建工具
@@ -50,6 +51,9 @@
 + [Markdown语法说明](./Markdown语法说明)
 + [markdown-syntax-zhs](./markdown-syntax-zhs)
 
+## javascript
+
++ [Debouncing和Throttling](./Debouncing和Throttling)
 
 ## ECMAScript 6
 
@@ -68,11 +72,6 @@
 ## HTML5
 
 + [标签语义化](./标签语义化)
-
-
-## javascript
-
-+ [Debouncing和Throttling](./Debouncing和Throttling)
 
 ## CSS
 
@@ -95,6 +94,7 @@
 
 
 ## SVG
+
 + [Raphael.js（拉斐尔）](./Raphael.js-拉斐尔)
 + [SVG Sprite](./svg-sprite)
 

@@ -35,7 +35,9 @@ debounce主要应用的场景比如：
 + DOM 元素动态定位
 + window对象的resize和scroll(无限滚动) 事件
 
-有人形象的把上面说的事件形象的比喻成机关枪的扫射，throttle就是机关枪的扳机，你不放扳机，它就一直扫射。我们开发时用的上面这些事件也是一样，你不松开鼠标，它的事件就一直触发。回到window resize和scroll事件的基本优化提到的优化：
+有人形象的把上面说的事件形象的比喻成机关枪的扫射，throttle就是机关枪的扳机，你不放扳机，它就一直扫射。我们开发时用的上面这些事件也是一样，你不松开鼠标，它的事件就一直触发。
+
+回到window resize和scroll事件的基本优化提到的优化：
 
 ```javascript
 var resizeTimer=null;
