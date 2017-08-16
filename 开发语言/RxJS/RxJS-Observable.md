@@ -8,7 +8,9 @@
 
 [learnrxjs operators](https://www.learnrxjs.io/operators/)
 
-**Combination Operators**
+## Operators [cn rx.js.org observable](http://cn.rx.js.org/class/es6/Observable.js~Observable.html)
+
+**Combination Operators** 
 
 + combineAll
 + combineLatest :star:
@@ -25,21 +27,24 @@
 
 **Conditional Operators**
 
-+ defaultIfEmpty
-+ every
++ defaultIfEmpty 如果源Observable本来就是空的,那么这个操作符会发出一个默认值
++ every 每项都满足指定的条件
 
 **Creation Operators**
 
-+ create
-+ empty
-+ from :star:
-+ fromEvent
-+ fromPromise :star:
-+ interval
-+ of :star:
-+ range
-+ throw
-+ timer
++ create 创建一个新的 Observable 
++ empty  创建一个简单的只发出完成状态通知的 Observable 
++ from :star: 从一个数组、类数组对象、Promise、迭代器对象或者类 Observable 对象创建一个 Observable
++ fromEvent 建一个来自于 DOM 事件，或者 Node 的 EventEmitter 事件或者其他事件的 Observable
++ fromEventPattern 从一个基于 addHandler/removeHandler 方法的API创建 Observable
++ fromPromise :star:  将 Promise 转化为 Observable,返回一个仅仅发出 Promise resolve 过的值然后完成的 Observable
++ interval 定期发出自增的数字
++ of :star: 创建一个 Observable，它会依次发出由你提供的参数，最后发出完成通知
++ range 创建一个 Observable ，它发出指定范围内的数字序列
++ throw 仅仅发出 error 通知
++ timer 创建一个 Observable，该 Observable 在初始延时（initialDelay）之后开始发送并且在每个时间周期（ period）后发出自增的数字.就像是interval, 但是你可以指定什么时候开始发送。
++ never 创建一个不向观察者发出任何项的 Observable 
++ defer 创建一个 Observable，当被订阅的时候，调用 Observable 工厂为每个观察者创建新的 Observable。
 
 **Error Handling Operators**
 
@@ -55,23 +60,28 @@
 
 **Filtering Operators**
 
-+ debounce
++ debounce 防抖动
 + debounceTime :star:
-+ distinctUntilChanged :star:
-+ filter :star:
-+ first
-+ ignoreElements
-+ last
-+ sample
-+ single
-+ skip
-+ kipUntil
-+ skipWhile
-+ take :star:
-+ takeUntil :star:
-+ takeWhile
-+ throttle
++ throttle 节流阀
 + throttleTime
++ distinct 去除重复
++ distinctUntilChanged :star: 泛型对比去除重复
++ distinctUntilKeyChanged 泛型对比去除重复，通过提供的 key 访问到的属性来检查两个项是否不同
++ filter :star: 条件过滤
++ first 第一个满足条件的值
++ last  最后一个满足条件的值
++ skip  跳过N个值
++ skipLast 跳过最后的N个值
++ skipWhile 跳过所有满足指定条件的数据项，但是一旦出现了不满足条件的项，则发出在此之后的所有项。
++ skipUntil 跳过源发出的值直到第二个 Observable 开始发送
++ single  匹配指定`predicate` 函数的单个项。 如果源发出多于1个数据项或者没有发出数据项, 分别以 `IllegalArgumentException` 和 `NoSuchElementException` 进行通知
++ take :star: 发出源最初发出的的N个值
++ takeLast 只发出源 Observable 最后发出的的N个值 
++ takeUntil :star: 发出源 Observable 的值，然后直到第二个 Observable (即 notifier )发出项，它便完成
++ takeWhile 当第一个不满足条件的值出现时，它便完成
++ sample 取样
++ ignoreElements 忽略源发送的所有项，只传递 `complete` 或 `error` 的调用。
++ find 找到第一个通过测试的值并将其发出
 
 **Transformation Operators**
 
@@ -84,7 +94,7 @@
 + concatMapTo
 + expand
 + groupBy
-+ map :star:
++ map :star: 把每个源值传递给转化函数以获得相应的输出值
 + mapTo
 + mergeMap :star:
 + partition
@@ -599,5 +609,23 @@ public debounce(durationSelector: function(value: T): SubscribableOrPromise): Ob
 //在一顿狂点后只发出最新的点击
 var clicks = Rx.Observable.fromEvent(document, 'click');
 var result = clicks.debounce(() => Rx.Observable.interval(1000));
+result.subscribe(x => console.log(x));
+```
+
+`sample`:发出源 Observable 最新发出的值当另一个 notifier Observable发送时。就像是 sampleTime， 但是无论何时notifier Observable 进行了发送都会去取样。
+
+```javascript
+public sample(notifier: Observable<any>): Observable<T>
+```
+
+![sample](./images/rxjs/sample.png)
+
+无论何时 notifier Observable 发出一个值或者完成， sample 会去源 Observable 中发送上次 取样后源 Observable 发出的最新值， 除非源在上一次取样后没有发出值。 notifier会被订阅只要输出 Observable 被订阅。
+
+```javascript
+//每次点击， 取样最新的 "seconds" 时间器
+var seconds = Rx.Observable.interval(1000);
+var clicks = Rx.Observable.fromEvent(document, 'click');
+var result = seconds.sample(clicks);
 result.subscribe(x => console.log(x));
 ```

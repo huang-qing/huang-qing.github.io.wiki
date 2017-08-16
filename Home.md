@@ -53,7 +53,7 @@
 
 ## javascript
 
-+ [Debouncing和Throttling](./Debouncing和Throttling)
+
 
 ## ECMAScript 6
 
@@ -62,6 +62,7 @@
 
 ## RxJS
 
++ [Debouncing和Throttling](./Debouncing和Throttling)
 + [RxJS](./RxJS/RxJS)
 + [RxJS Observable](./RxJS/RxJS-Observable)
 
