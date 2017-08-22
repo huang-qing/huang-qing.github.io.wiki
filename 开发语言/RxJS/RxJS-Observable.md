@@ -82,6 +82,7 @@
 + sample 取样
 + ignoreElements 忽略源发送的所有项，只传递 `complete` 或 `error` 的调用。
 + find 找到第一个通过测试的值并将其发出
++ findIndex 只发出源 Observable 所发出的值中第一个满足条件的值的索引。它很像 find , 但发出的是找到的值的索引， 而不是值本身。
 
 **Transformation Operators**
 
