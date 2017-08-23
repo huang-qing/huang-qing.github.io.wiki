@@ -1,6 +1,8 @@
 # You Don't Know JS
 
-## 第3章 对象
+##
+
+## 对象
 
 #### 对象定义
 
@@ -206,3 +208,237 @@ ES6 增加了一种用来遍历数组的`for..of` 循环语法，直接遍历值
 + 属性不一定包含值——它们可能是具备`getter/setter` 的“访问描述符”。此外，属性可以是可枚举或者不可枚举的，这决定了它们是否会出现在`for..in` 循环中。
 
 + 你可以使用ES6 的`for..of` 语法来遍历数据结构（数组、对象，等等）中的值，`for..of`会寻找内置或者自定义的`@@iterator` 对象并调用它的`next()` 方法来遍历数据值。
+
+## 混合对象“类”
+
+面向类的设计模式：实例化（instantiation）、继承（inheritance）和（相对）多态（polymorphism）。
+
+类的机制：建造（实例）、构造函数、类的继承、多态、多重继承
+
+#### 混入
+
+由于JavaScript 不会自动实现Vehicle到Car 的复制行为，所以我们需要手动实现复制功能。这个功能在许多库和框架中被称为`extend(..)`，但是为了方便理解我们称之为`mixin(..)`。
+
+显示混入：
+
+```javascript
+// 非常简单的mixin(..) 例子:
+function mixin( sourceObj, targetObj ) {
+    for (var key in sourceObj) {
+        // 只会在不存在的情况下复制
+        if (!(key in targetObj)) {
+        targetObj[key] = sourceObj[key];
+        }
+    }
+    return targetObj;
+}
+
+var Vehicle = {
+    engines: 1,
+    ignition: function() {
+        console.log( "Turning on my engine." );
+    },
+    drive: function() {
+        this.ignition();
+        console.log( "Steering and moving forward!" );
+    }
+};
+
+var Car = mixin( Vehicle, {
+    wheels: 4,
+    drive: function() {
+        Vehicle.drive.call( this );
+        console.log("Rolling on all " + this.wheels + " wheels!");
+    }
+} );
+
+```
+
+寄生继承（显式混入模式的一种变体）:首先我们复制一份Vehicle 父类（对象）的定义，然后混入子类（对象）的定义（如果需要的话保留到父类的特殊引用），然后用这个复合对象构建实例.
+
+```javascript
+// “传统的JavaScript 类”Vehicle
+function Vehicle() {
+    his.engines = 1;
+}
+Vehicle.prototype.ignition = function() {
+    console.log( "Turning on my engine." );
+};
+Vehicle.prototype.drive = function() {
+    this.ignition();
+    console.log( "Steering and moving forward!" );
+};
+
+// “寄生类” Car
+function Car() {
+    // 首先，car 是一个Vehicle
+    var car = new Vehicle();
+    // 接着我们对car 进行定制
+    car.wheels = 4;
+    // 保存到Vehicle::drive() 的特殊引用
+    var vehDrive = car.drive;
+    // 重写Vehicle::drive()
+    car.drive = function() {
+        vehDrive.call( this );
+        console.log(
+        "Rolling on all " + this.wheels + " wheels!"
+    );
+    return car;
+}
+
+var myCar = new Car();
+myCar.drive();
+// 发动引擎。
+// 手握方向盘！
+// 全速前进！
+```
+
+隐式混入：
+
+通过在构造函数调用或者方法调用中使用`Something.cool.call( this )`，我们实际上“借用”了函数`Something.cool()` 并在`Another` 的上下文中调用了它。虽然这类技术利用了`this` 的重新绑定功能，但是`Something.cool.call( this )` 仍然无法变成相对（而且更灵活的）引用，所以使用时千万要小心。通常来说，尽量避免使用这样的结构，以保证代码的整洁和可维护性。
+
+```javascript
+var Something = {
+    cool: function() {
+        this.greeting = "Hello World";
+        this.count = this.count ? this.count + 1 : 1;
+    }
+};
+
+Something.cool();
+Something.greeting; // "Hello World"
+Something.count; // 1
+
+var Another = {
+    cool: function() {
+        // 隐式把Something 混入Another
+        Something.cool.call( this );
+    }
+};
+
+Another.cool();
+Another.greeting; // "Hello World"
+Another.count; // 1 （count 不是共享状态）
+```
+
+### 小结
+
++ 类是一种设计模式。许多语言提供了对于面向类软件设计的原生语法。JavaScript 也有类似的语法，但是和其他语言中的类完全不同。
+
++ 类意味着复制。
+
++ 传统的类被实例化时，它的行为会被复制到实例中。类被继承时，行为也会被复制到子类中。
+
++ 多态（在继承链的不同层次名称相同但是功能不同的函数）看起来似乎是从子类引用父类，但是本质上引用的其实是复制的结果。
+
++ JavaScript 并不会（像类那样）自动创建对象的副本。
+
++ 混入模式（无论显式还是隐式）可以用来模拟类的复制行为，但是通常会产生丑陋并且脆弱的语法，比如显式伪多态（`OtherObj.methodName.call(this, ...)`），这会让代码更加难懂并且难以维护。
+
++ 此外，显式混入实际上无法完全模拟类的复制行为，因为**对象（和函数！别忘了函数也是对象）只能复制引用，无法复制被引用的对象或者函数本身**。忽视这一点会导致许多问题。
+
++ 总地来说，在JavaScript 中模拟类是得不偿失的，虽然能解决当前的问题，但是可能会埋下更多的隐患。
+
+## 原型 `[[Prototype]]` 链机制
+
+```javascript
+var anotherObject = {
+    a:2
+};
+// 创建一个关联到anotherObject 的对象
+var myObject = Object.create( anotherObject );
+myObject.a; // 2
+```
+
+*继承*意味着复制操作，JavaScript（默认）并不会复制对象属性。相反，JavaScript 会在两个对象之间创建一个关联，这样一个对象就可以通过委托访问另一个对象的属性和函数。*委托*这个术语可以更加准确地描述JavaScript 中对象的关联机制。
+
+在普通的函数调用前面加上`new` 关键字之后，就会把这个函数调用变成一个“构造函数调用”。实际上，`new` 会劫持所有普通函数并用构造对象的形式来调用它。
+
+在JavaScript 中对于“构造函数”最准确的解释是，所有带new 的函数调用。函数不是构造函数，但是当且仅当使用`new` 时，函数调用会变成“构造函数调用”。
+
+```javascript
+function NothingSpecial() {
+    console.log( "Don't mind me!" );
+}
+
+var a = new NothingSpecial();
+// "Don't mind me!"
+a; // {}
+```
+
+JavaScript 开发者绞尽脑汁想要模仿类的行为：
+
+```javascript
+function Foo(name) {
+    this.name = name;
+}
+Foo.prototype.myName = function() {
+    return this.name;
+};
+var a = new Foo( "a" );
+var b = new Foo( "b" );
+a.myName(); // "a"
+b.myName(); // "b"
+```
+
+思考下面的代码：
+
+```javascript
+function Foo() { /* .. */ }
+Foo.prototype = { /* .. */ }; // 创建一个新原型对象
+var a1 = new Foo();
+a1.constructor === Foo; // false!
+a1.constructor === Object; // true!
+```
+a1 并没有`.constructor` 属性，所以它会委托`[[Prototype]]` 链上的`Foo.prototype`。但是这个对象也没有`.constructor` 属性（不过默认的`Foo.prototype` 对象有这个属性！），所以它会继续委托，这次会委托给委托链顶端的`Object.prototype`。这个对象有`.constructor` 属性，指向内置的`Object(..)` 函数。
+
+`a1.constructor` 是一个非常不可靠并且不安全的引用。通常来说要尽量避免使用这些引用。
+
+两种把Bar.prototype 关联到Foo.prototype 的方法：
+
+```javascript
+// ES6 之前需要抛弃默认的Bar.prototype
+Bar.ptototype = Object.create( Foo.prototype );
+
+// ES6 开始可以直接修改现有的Bar.prototype
+Object.setPrototypeOf( Bar.prototype, Foo.prototype );
+```
+
+#### `Object.create(..)`
+
+```javascript
+var foo = {
+    something: function() {
+    console.log( "Tell me something good..." );
+}
+};
+var bar = Object.create( foo );
+bar.something(); // Tell me something good...
+```
+
+
+`Object.create(..)` 是在ES5 中新增的函数，所以在ES5 之前的环境中（比如旧IE）如果要支持这个功能的话就需要使用一段简单的`polyfill` 代码:
+
+```javascript
+if (!Object.create) {
+    Object.create = function(o) {
+        function F(){}
+        F.prototype = o;
+        return new F();
+    };
+}
+```
+
+这段polyfill 代码使用了一个一次性函数`F`，我们通过改写它的`.prototype` 属性使其指向想要关联的对象，然后再使用`new F()` 来构造一个新对象进行关联。
+
+### 小结
+
++ 如果要访问对象中并不存在的一个属性，`[[Get]]` 操作就会查找对象内部`[[Prototype]]` 关联的对象。这个关联关系实际上定义了一条“原型链”（有点像嵌套的作用域链），在查找属性时会对它进行遍历。
+
++ 所有普通对象都有内置的`Object.prototype`，指向原型链的顶端（比如说全局作用域），如果在原型链中找不到指定的属性就会停止。`toString()`、`valueOf()` 和其他一些通用的功能都存在于`Object.prototype` 对象上，因此语言中所有的对象都可以使用它们。
+
++ 关联两个对象最常用的方法是使用`new` 关键词进行*函数调用*，创建一个关联其他对象的新对象。使用`new` 调用函数时会把新对象的`.prototype` 属性关联到“其他对象”。带`new` 的函数调用通常被称为“构造函数调用”，尽管它们实际上和传统面向类语言中的类构造函数不一样。
+
++ 虽然这些JavaScript 机制和传统面向类语言中的“类初始化”和“类继承”很相似，但是JavaScript 中的机制有一个核心区别，那就是*不会进行复制*，对象之间是通过内部的`[[Prototype]]` 链关联的。
+
++ 出于各种原因，以“继承”结尾的术语（包括“原型继承”）和其他面向对象的术语都无法帮助你理解JavaScript 的真实机制。*相比之下，“委托”是一个更合适的术语，因为对象之间的关系不是复制而是委托*。
