@@ -442,3 +442,74 @@ if (!Object.create) {
 + 虽然这些JavaScript 机制和传统面向类语言中的“类初始化”和“类继承”很相似，但是JavaScript 中的机制有一个核心区别，那就是*不会进行复制*，对象之间是通过内部的`[[Prototype]]` 链关联的。
 
 + 出于各种原因，以“继承”结尾的术语（包括“原型继承”）和其他面向对象的术语都无法帮助你理解JavaScript 的真实机制。*相比之下，“委托”是一个更合适的术语，因为对象之间的关系不是复制而是委托*。
+
+## 行为委托
+
+`[[Prototype]]` 机制就是指对象中的一个内部链接引用另一个对象。
+
+如果在第一个对象上没有找到需要的属性或者方法引用，引擎就会继续在`[[Prototype]]`关联的对象上进行查找。同理，如果在后者中也没有找到需要的引用就会继续查找它的`[[Prototype]]`，以此类推。这一系列对象的链接被称为“原型链”。JavaScript 中这个机制的本质就是对象之间的关联关系。
+
+#### 面向委托的设计
+
+典型的（“原型”）*面向对象*风格：
+
+```javascript
+function Foo(who) {
+    this.me = who;
+}
+Foo.prototype.identify = function() {
+    return "I am " + this.me;
+};
+
+function Bar(who) {
+    Foo.call( this, who );
+}
+
+Bar.prototype = Object.create( Foo.prototype );
+Bar.prototype.speak = function() {
+    alert( "Hello, " + this.identify() + "." );
+};
+
+var b1 = new Bar( "b1" );
+var b2 = new Bar( "b2" );
+
+b1.speak();
+b2.speak();
+```
+
+使用*对象关联风格*来编写功能完全相同的代码：
+
+```javascript
+Foo = {
+    init: function(who) {
+        this.me = who;
+    },
+    identify: function() {
+        return "I am " + this.me;
+    }
+};
+
+Bar = Object.create( Foo );
+Bar.speak = function() {
+    alert( "Hello, " + this.identify() + "." );
+};
+var b1 = Object.create( Bar );
+b1.init( "b1" );
+
+var b2 = Object.create( Bar );
+b2.init( "b2" );
+
+b1.speak();
+b2.speak();
+```
+
+类风格代码的思维模型强调实体以及实体间的关系：
+
+![类风格-完整版](./images/javascript/2017-08-23_153705.png)
+
+![类风格-简化版](./images/javascript/2017-08-23_154007.png)
+
+
+看对象关联风格代码的思维模型：
+
+![关联风格](./images/javascript/2017-08-23_154250.png)
