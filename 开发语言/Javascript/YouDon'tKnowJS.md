@@ -507,9 +507,161 @@ b2.speak();
 
 ![类风格-完整版](./images/javascript/2017-08-23_153705.png)
 
+简化版：
+
 ![类风格-简化版](./images/javascript/2017-08-23_154007.png)
 
 
 看对象关联风格代码的思维模型：
 
 ![关联风格](./images/javascript/2017-08-23_154250.png)
+
+
+使用纯JavaScript 实现类风格的代码：
+
+```javascript
+// 父类
+function Widget(width,height) {
+    this.width = width || 50;
+    this.height = height || 50;
+    this.$elem = null;
+}
+
+Widget.prototype.render = function($where){
+    if (this.$elem) {
+        this.$elem.css( {
+            width: this.width + "px",
+            height: this.height + "px"
+        } ).appendTo( $where );
+    }
+};
+
+// 子类
+function Button(width,height,label) {
+    // 调用“super”构造函数
+    Widget.call( this, width, height );
+    this.label = label || "Default";
+    this.$elem = $( "<button>" ).text( this.label );
+}
+
+// 让Button“继承”Widget
+Button.prototype = Object.create( Widget.prototype );
+// 重写render(..)
+Button.prototype.render = function($where) {
+    // “super”调用
+    Widget.prototype.render.call( this, $where );
+    this.$elem.click( this.onClick.bind( this ) );
+};
+Button.prototype.onClick = function(evt) {
+    console.log( "Button '" + this.label + "' clicked!" );
+};
+
+$( document ).ready( function(){
+    var $body = $( document.body );
+    var btn1 = new Button( 125, 30, "Hello" );
+    var btn2 = new Button( 150, 40, "World" );
+    btn1.render( $body );
+    btn2.render( $body );
+} );
+```
+
+ES6的class语法糖:
+
+```javascript
+class Widget {
+    constructor(width,height) {
+        this.width = width || 50;
+        this.height = height || 50;
+        this.$elem = null;
+    }
+
+    render($where){
+        if (this.$elem) {
+            this.$elem.css( {
+            width: this.width + "px",
+            height: this.height + "px"
+            } ).appendTo( $where );
+        }
+    }
+}
+
+class Button extends Widget {
+    constructor(width,height,label) {
+        super( width, height );
+        this.label = label || "Default";
+        this.$elem = $( "<button>" ).text( this.label );
+    }
+    render($where) {
+        super( $where );
+        this.$elem.click( this.onClick.bind( this ) );
+    }
+    onClick(evt) {
+        console.log( "Button '" + this.label + "' clicked!" );
+    }
+}
+
+$( document ).ready( function(){
+    var $body = $( document.body );
+    var btn1 = new Button( 125, 30, "Hello" );
+    var btn2 = new Button( 150, 40, "World" );
+    btn1.render( $body );
+    btn2.render( $body );
+} );
+```
+
+使用对象关联风格委托来更简单地实现Widget/Button：
+
+```javascript
+var Widget = {
+    init: function(width,height){
+        this.width = width || 50;
+        this.height = height || 50;
+        this.$elem = null;
+    },
+    insert: function($where){
+        if (this.$elem) {
+            this.$elem.css( {
+            width: this.width + "px",
+            height: this.height + "px"
+            } ).appendTo( $where );
+        }
+    }
+};
+
+var Button = Object.create( Widget );
+
+Button.setup = function(width,height,label){
+    // 委托调用
+    this.init( width, height );
+    this.label = label || "Default";
+    this.$elem = $( "<button>" ).text( this.label );
+};
+Button.build = function($where) {
+// 委托调用
+this.insert( $where );
+    this.$elem.click( this.onClick.bind( this ) );
+};
+Button.onClick = function(evt) {
+    console.log( "Button '" + this.label + "' clicked!" );
+};
+
+$( document ).ready( function(){
+    var $body = $( document.body );
+    var btn1 = Object.create( Button );
+    btn1.setup( 125, 30, "Hello" );
+    var btn2 = Object.create( Button );
+    btn2.setup( 150, 40, "World" );
+    btn1.build( $body );
+    btn2.build( $body );
+} );
+```
+
+### 小结
+
++ 在软件架构中你可以选择是否使用*类和继承*设计模式。大多数开发者理所当然地认为类是唯一（合适）的代码组织方式，但是本章中我们看到了另一种更少见但是更强大的设计模式：*行为委托*。
+
++ 行为委托认为对象之间是兄弟关系，互相委托，而不是父类和子类的关系。JavaScript 的[[Prototype]] 机制本质上就是行为委托机制。也就是说，我们可以选择在JavaScript 中努力实现类机制，也可以拥抱更自然的[[Prototype]] 委托机制。
+
++ 当你只用对象来设计代码时，不仅可以让语法更加简洁，而且可以让代码结构更加清晰。
+
++ 对象关联（对象之前互相关联）是一种编码风格，它倡导的是直接创建和关联对象，不把它们抽象成类。对象关联可以用基于[[Prototype]] 的行为委托非常自然地实现。
