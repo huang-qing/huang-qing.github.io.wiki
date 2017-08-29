@@ -1,6 +1,165 @@
 # You Don't Know JS
 
-##
+## this
+
+`this` 关键字是JavaScript 中最复杂的机制之一。它是一个很特别的关键字，被自动定义在所有函数的作用域中，`this` 提供了一种更优雅的方式来隐式“传递”一个对象引用，因此可以将API 设计得更加简洁并且易于复用。
+
+`this` 是在运行时进行绑定的，并不是在编写时绑定，它的上下文取决于函数调用时的各种条件。`this` 的绑定和函数声明的位置没有任何关系，只取决于*函数的调用方式*。
+
+当一个函数被调用时，会创建一个活动记录（有时候也称为*执行上下文*）。这个记录会包含函数在哪里被调用（调用栈）、函数的调用方法、传入的参数等信息。`this` 就是记录的其中一个属性，会在函数执行的过程中用到。
+
+`this` 既不指向函数自身也不指向函数的词法作用域，`this` 实际上是在函数被调用时发生的绑定，它指向什么完全取决于函数在哪里被调用。
+
+
+#### 绑定规则：
+
+1. 默认绑定:独立函数调用。可以把这条规则看作是无法应用其他规则时的默认规则。
+
+    ```javascript
+    function foo() {
+        console.log( this.a );
+    }
+
+    var a = 2;
+
+    // 函数调用时应用了this 的默认绑定，因此this 指向全局对象。
+    // 如果使用严格模式（strict mode），那么全局对象将无法使用默认绑定，因此this 会绑定到undefined
+    foo(); // 2
+    ```
+
+2. 隐式绑定:是调用位置是否有上下文对象，或者说是否被某个对象拥有或者包含。
+
+    ```javascript
+    function foo() {
+        console.log( this.a );
+    }
+    var obj = {
+        a: 2,
+        foo: foo
+    };
+    obj.foo(); // 2
+    ```
+
+    对象属性引用链中只有最顶层会影响调用位置。
+
+    ```javascript
+    function foo() {
+        console.log( this.a );
+    }
+
+    var obj2 = {
+        a: 42,
+        foo: foo
+    };
+
+    var obj1 = {
+        a: 2,
+        obj2: obj2
+    };
+
+    obj1.obj2.foo(); // 42
+    ```
+
+    隐式丢失：一个最常见的this 绑定问题就是被隐式绑定的函数会丢失绑定对象，也就是说它会应用默认绑定，从而把`this` 绑定到全局对象或者`undefined` 上，取决于是否是严格模式。
+
+    ```javascript
+    function foo() {
+        console.log( this.a );
+    }
+
+    var obj = {
+        a: 2,
+        foo: foo
+    };
+
+    var bar = obj.foo; // 函数别名！
+    var a = "oops, global"; // a 是全局对象的属性
+
+    bar(); // "oops, global"
+    ```
+
+3. 显式绑定：`call(..)` 和`apply(..)`
+
+  + 硬绑定
+
+    ```javascript
+    function foo() {
+        console.log( this.a );
+    }
+
+    var obj = {
+        a:2
+    };
+    var bar = function() {
+        foo.call( obj );
+    };
+
+    bar(); // 2
+
+    setTimeout( bar, 100 ); // 2
+    // 硬绑定的bar 不可能再修改它的this
+    bar.call( window ); // 2
+    ```
+
+    由于硬绑定是一种非常常用的模式，所以在ES5 中提供了内置的方法`Function.prototype.bind`
+
+    ```javascript
+    function foo(something) {
+        console.log( this.a, something );
+        return this.a + something;
+    }
+
+    var obj = {
+        a:2
+    };
+
+    var bar = foo.bind( obj );
+    var b = bar( 3 ); // 2 3
+    ```
+    
+  + API调用的“上下文
+
+  ```javascript
+    function foo(el) {
+        console.log( el, this.id );
+    }
+    var obj = {
+        id: "awesome"
+    };
+    // 调用foo(..) 时把this 绑定到obj
+    [1, 2, 3].forEach( foo, obj );
+    // 1 awesome 2 awesome 3 awesome
+  ```
+
+4. new绑定
+  
+    1. 创建（或者说构造）一个全新的对象。
+    2. 这个新对象会被执行[[ 原型]] 连接。
+    3. 这个新对象会绑定到函数调用的this。
+    4. 如果函数没有返回其他对象，那么new 表达式中的函数调用会自动返回这个新对象。
+
+#### 优先级
+
+`new` new绑定 > `call() apply()` 显示绑定 > 隐式绑定 > 默认绑定
+
+箭头函数并不是使用function 关键字定义的，而是使用被称为“胖箭头”的操作符 `=>` 定义的。箭头函数不使用`this` 的四种标准规则，而是根据外层（函数或者全局）作用域来决定`this`
+
+### 小结
+
+如果要判断一个运行中函数的`this` 绑定，就需要找到这个函数的直接调用位置。找到之后就可以顺序应用下面这四条规则来判断`this` 的绑定对象。
+
+1. 由`new` 调用？绑定到新创建的对象。
+
+2. 由`call` 或者`apply`（或者bind）调用？绑定到指定的对象。
+
+3. 由上下文对象调用？绑定到那个上下文对象。
+
+4. 默认：在严格模式下绑定到`undefined`，否则绑定到全局对象。
+
+一定要注意，有些调用可能在无意中使用默认绑定规则。如果想“更安全”地忽略this 绑定，你可以使用一个DMZ 对象，比如`ø = Object.create(null)`，以保护全局对象。
+
+ES6 中的箭头函数并不会使用四条标准的绑定规则，而是根据当前的词法作用域来决定`this`，具体来说，箭头函数会继承外层函数调用的`this` 绑定（无论`this` 绑定到什么）。这其实和ES6 之前代码中的`self = this` 机制一样。
+
 
 ## 对象
 
