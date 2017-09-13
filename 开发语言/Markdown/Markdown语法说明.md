@@ -170,9 +170,9 @@ _    底线
 |GET	|YES	|YES	|
 |HEAD	|YES	|YES	|
 |OPTIONS|YES	|YES	|
-|PUT	|NO		|YES	|
-|DELETE	|NO		|YES	|
-|POST	|NO		|NO		|
+|PUT	|NO   |YES	|
+|DELETE	|NO   |YES	|
+|POST	|NO   |NO	|
 
 ~~~
 

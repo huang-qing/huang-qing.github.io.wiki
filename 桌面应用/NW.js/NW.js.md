@@ -4,7 +4,7 @@
 
 花了一天的时间学nw.js，可这个nw.js安装包和npm下载就是无法下载成功，网站也老是连不上。
 
-Inter的开源项目还是不行啊，果断转`electron`,vscode是用这个做的，nw.js就是个坑。
+Inter的开源项目还是不行啊，果断转`electron`,vscode是用这个做的，nw.js就是个坑。下面就当个学习记录吧。
 
 ![nw logo](./images/nwjs/logo.png)
 node-webkit is renamed NW.js
